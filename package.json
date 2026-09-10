@@ -43,6 +43,7 @@
     "generate:types": "npm run dev:generate-types",
     "lint": "eslint",
     "lint:fix": "eslint ./src --fix",
+    "prepublishOnly": "npm run test:int && npm run build",
     "test": "npm test:int && npm test:e2e",
     "test:e2e": "playwright test",
     "test:int": "vitest"

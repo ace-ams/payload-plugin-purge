@@ -38,7 +38,13 @@ const buildConfigWithMemoryDB = async () => {
     collections: [
       {
         slug: 'posts',
-        fields: [],
+        fields: [
+          {
+            name: 'featuredImage',
+            type: 'relationship',
+            relationTo: 'media',
+          },
+        ],
       },
       {
         slug: 'media',
@@ -54,6 +60,18 @@ const buildConfigWithMemoryDB = async () => {
     }),
     editor: lexicalEditor(),
     email: testEmailAdapter,
+    globals: [
+      {
+        slug: 'site-settings',
+        fields: [
+          {
+            name: 'logo',
+            type: 'relationship',
+            relationTo: 'media',
+          },
+        ],
+      },
+    ],
     onInit: async (payload) => {
       await seed(payload)
     },

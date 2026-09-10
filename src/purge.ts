@@ -132,6 +132,7 @@ export default async function purge(
         id: id as string,
         collection: collectionSlug as never,
         overrideAccess: false,
+        req,
       })
     }
 
