@@ -1,6 +1,7 @@
-import type { CollectionSlug, Config, PayloadRequest } from 'payload'
+import type { BasePayload, CollectionSlug, Config, PayloadRequest } from 'payload'
 
 import purgeHandler from './endpoints/purge.js'
+import purgeFn from './purge.js'
 
 export type PayloadPurgeConfig = {
   /**
@@ -9,28 +10,40 @@ export type PayloadPurgeConfig = {
    * Defaults to allowing any authenticated user.
    */
   access?: (req: PayloadRequest) => boolean | Promise<boolean>
+
   /**
    * Hook called after all unused documents have been deleted.
    * Receives the collection slug, the number of deleted docs, the request,
    * and the list of deleted IDs.
    */
-  afterPurge?: (args: {
+  /** @deprecated Use new payload parameter instead of request. Req is not always available while executed outside the request context */
+  afterPurge?(args: { collectionSlug: string; req: PayloadRequest }): Promise<void> | void
+  afterPurge?(args: {
     collectionSlug: string
     deletedCount: number
-    req: PayloadRequest
+    payload: BasePayload
     unusedIds: (number | string)[]
-  }) => Promise<void> | void
+  }): Promise<void> | void
+
   /**
    * Hook called before any documents are deleted.
    * Receives the target collection slug and the current request.
    */
-  beforePurge?: (args: { collectionSlug: string; req: PayloadRequest }) => Promise<void> | void
+  /** @deprecated Use new payload parameter instead of request. Req is not always available while executed outside the request context */
+  beforePurge?(args: { collectionSlug: string; req: PayloadRequest }): Promise<void> | void
+  beforePurge?(args: {
+    collectionSlug: string
+    payload: BasePayload
+    req?: PayloadRequest
+  }): Promise<void> | void
+
   /**
    * A list of collection slugs to enable the purge feature on.
    *
    * @example ['media', 'assets']
    */
-  collections?: Partial<CollectionSlug[]>
+  collections: Partial<CollectionSlug[]>
+
   /**
    * Disable the plugin entirely without removing it from the config.
    */
@@ -99,3 +112,5 @@ export const payloadPurge =
 
     return config
   }
+
+export const purge = purgeFn
