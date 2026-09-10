@@ -1,6 +1,6 @@
 import type { BasePayload, PayloadRequest } from 'payload'
 
-import type { PayloadPurgeConfig } from './index.js'
+import { getPluginConfig } from './store.js'
 
 /**
  * Async generator that yields every document in a collection using batched
@@ -44,9 +44,15 @@ type PurgeResult = {
 export default async function purge(
   payload: BasePayload,
   collectionSlug: string,
-  pluginOptions: PayloadPurgeConfig,
   req?: PayloadRequest,
 ): Promise<PurgeResult> {
+  const pluginOptions = getPluginConfig()
+
+  // 0. check if collectionSlug is allowed
+  if (pluginOptions.collections && !pluginOptions.collections.includes(collectionSlug)) {
+    throw new Error(`Collection "${collectionSlug}" is not allowed to be purged.`)
+  }
+
   // 1. beforePurge hook
   if (pluginOptions.beforePurge) {
     await pluginOptions.beforePurge({ collectionSlug, payload, req })

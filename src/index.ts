@@ -2,6 +2,7 @@ import type { BasePayload, CollectionSlug, Config, PayloadRequest } from 'payloa
 
 import purgeHandler from './endpoints/purge.js'
 import purgeFn from './purge.js'
+import { setPluginConfig } from './store.js'
 
 export type PayloadPurgeConfig = {
   /**
@@ -79,7 +80,7 @@ export const payloadPurge =
       }
 
       collection.endpoints.push({
-        handler: (req) => purgeHandler(req, collectionSlug, pluginOptions),
+        handler: (req) => purgeHandler(req, collectionSlug),
         method: 'post',
         path: '/purge',
       })
@@ -105,6 +106,7 @@ export const payloadPurge =
       if (previousOnInit) {
         await previousOnInit(payload)
       }
+      setPluginConfig(pluginOptions)
       payload.logger.info(
         `[payload-purge] Initialized. Purge enabled on collection(s): ${collections.join(', ') || '(none)'}`,
       )

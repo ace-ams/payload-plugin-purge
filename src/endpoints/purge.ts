@@ -2,7 +2,7 @@ import type { PayloadRequest } from 'payload'
 
 import purge from 'src/purge.js'
 
-import type { PayloadPurgeConfig } from '../index.js'
+import { getPluginConfig } from '../store.js'
 
 const RATE_LIMIT_MS = 30_000
 const lastPurgeTime = new Map<string, number>()
@@ -10,9 +10,9 @@ const lastPurgeTime = new Map<string, number>()
 export default async function purgeHandler(
   req: PayloadRequest,
   collectionSlug: string,
-  pluginOptions: PayloadPurgeConfig,
 ): Promise<Response> {
   const { payload } = req
+  const pluginOptions = getPluginConfig()
 
   // 1. Authentication check — only logged-in users may purge
   if (!req.user) {
@@ -46,7 +46,7 @@ export default async function purgeHandler(
   lastPurgeTime.set(userId, Date.now())
 
   try {
-    const response = await purge(payload, collectionSlug, pluginOptions, req)
+    const response = await purge(payload, collectionSlug, req)
 
     if (response.deletedCount > 0) {
       return Response.json({
