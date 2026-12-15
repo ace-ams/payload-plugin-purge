@@ -4,9 +4,20 @@ A [Payload CMS](https://payloadcms.com) plugin that adds a **Purge Unused** butt
 
 ## Installation
 
+This is an internal package, published to [GitHub Packages](https://github.com/ace-ams/payload-plugin-purge/pkgs/npm/payload-purge). Point the `@ace-ams` scope at GitHub Packages in your project's `.npmrc`:
+
+```ini
+@ace-ams:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+`NODE_AUTH_TOKEN` must be a GitHub token that can read packages in the `ace-ams` organisation: locally a personal access token with `read:packages`, in GitHub Actions the workflow's `GITHUB_TOKEN` (with `packages: read`, and the repository granted access to the package). Then install as usual:
+
 ```sh
 npm i @ace-ams/payload-purge
 ```
+
+Versions 0.1.1 and older were published to the public npm registry. They stay there but are deprecated; 0.1.2 and newer are only on GitHub Packages.
 
 ## Setup
 
@@ -101,4 +112,14 @@ payloadPurge({
 2. Run `npm dev` to start the local Payload dev environment at `http://localhost:3000`.
 3. Make changes inside `src/` — the dev project in `dev/` picks them up automatically.
 4. Run `npm test:int` to run integration tests and `npm test:e2e` for end-to-end tests.
-5. Run `npm build` to compile the plugin to `dist/` before publishing.
+5. Run `npm run build` to compile the plugin to `dist/`.
+
+## Releasing
+
+Releases are published to GitHub Packages by the `Publish` workflow when a version tag is pushed.
+
+1. Bump `version` in `package.json` on `main` (for example `0.1.3`).
+2. Tag that commit with the same version, without a `v` prefix, and push the tag: `git tag 0.1.3 && git push origin 0.1.3`.
+3. Pre-releases use `X.Y.Z-rc.N` tags and are published under the `next` dist-tag.
+
+The workflow refuses tags that do not match `package.json` or that point at a commit not on `main`.
