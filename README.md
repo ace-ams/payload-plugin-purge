@@ -4,20 +4,22 @@ A [Payload CMS](https://payloadcms.com) plugin that adds a **Purge Unused** butt
 
 ## Installation
 
-This is an internal package, published to [GitHub Packages](https://github.com/ace-ams/payload-plugin-purge/pkgs/npm/payload-purge). Point the `@ace-ams` scope at GitHub Packages in your project's `.npmrc`:
+Published to both the public npm registry and [GitHub Packages](https://github.com/ace-ams/payload-plugin-purge/pkgs/npm/payload-purge), with the same versions in both.
+
+```sh
+npm i @ace-ams/payload-purge
+```
+
+That installs from npm. A project whose `.npmrc` points the `@ace-ams` scope at GitHub Packages (for example because it also uses `@ace-ams/payload-auth-kit`) gets the same package from there:
 
 ```ini
 @ace-ams:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
-`NODE_AUTH_TOKEN` must be a GitHub token that can read packages in the `ace-ams` organisation: locally a personal access token with `read:packages`, in GitHub Actions the workflow's `GITHUB_TOKEN` (with `packages: read`, and the repository granted access to the package). Then install as usual:
+`NODE_AUTH_TOKEN` must then be a GitHub token that can read packages in the `ace-ams` organisation (in GitHub Actions the organisation secret `NPM_TOKEN`).
 
-```sh
-npm i @ace-ams/payload-purge
-```
-
-Versions 0.1.1 and older were published to the public npm registry. They stay there but are deprecated; 0.1.2 and newer are only on GitHub Packages.
+Version 0.1.2 was published to GitHub Packages only; every other version is in both registries.
 
 ## Setup
 
@@ -116,10 +118,10 @@ payloadPurge({
 
 ## Releasing
 
-Releases are published to GitHub Packages by the `Publish` workflow when a version tag is pushed.
+Releases are published to npm and to GitHub Packages by the `Publish` workflow when a version tag is pushed. A registry that already has the version is skipped, so a failed run can be re-run.
 
-1. Bump `version` in `package.json` on `main` (for example `0.1.3`).
-2. Tag that commit with the same version, without a `v` prefix, and push the tag: `git tag 0.1.3 && git push origin 0.1.3`.
+1. Bump `version` in `package.json` on `main` (for example `0.1.4`).
+2. Tag that commit with the same version, without a `v` prefix, and push the tag: `git tag 0.1.4 && git push origin 0.1.4`.
 3. Pre-releases use `X.Y.Z-rc.N` tags and are published under the `next` dist-tag.
 
 The workflow refuses tags that do not match `package.json` or that point at a commit not on `main`.

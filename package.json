@@ -1,6 +1,6 @@
 {
   "name": "@ace-ams/payload-purge",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Purge unused documents from your Payload CMS collections",
   "license": "MIT",
   "type": "module",
@@ -89,7 +89,7 @@
     "node": "^24.0.0"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public"
   },
   "dependencies": {}
 }
